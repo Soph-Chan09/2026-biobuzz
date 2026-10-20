@@ -174,21 +174,21 @@ public class DriverMode extends CustomLinearOp {
         // Strafing (horizontal) comes from the triggers: right trigger (ZR)
         // minus left trigger (ZL). Subtract horizontalOffset measured during
         // init. Positive values strafe right, negative values strafe left.
-        double rawHorizontal = gamepad1.right_trigger - gamepad1.left_trigger;
+        double rawHorizontal = gamepad1.left_trigger - gamepad1.right_trigger;
         
         double correctedHorizontal = (
-            (gamepad1.right_trigger - gamepad1.left_trigger)
+            (gamepad1.left_trigger - gamepad1.right_trigger)
             - horizontalOffset
         );
 
-        double rawVertical = -gamepad1.right_stick_y;
-        double correctedVertical = -gamepad1.right_stick_y - verticalOffset;
+        double rawVertical = gamepad1.right_stick_y;
+        double correctedVertical = gamepad1.right_stick_y - verticalOffset;
 
         // Turning (pivot) comes from the left stick X-axis.
         // Subtract pivotOffset measured during init.
         // Positive values produce clockwise rotation.
-        double rawPivot = gamepad1.left_stick_x;
-        double correctedPivot = gamepad1.left_stick_x - pivotOffset;
+        double rawPivot = -gamepad1.left_stick_x;
+        double correctedPivot = -gamepad1.left_stick_x - pivotOffset;
 
         // Apply deadband to each input to eliminate small stick drift and
         // unintended motion.
@@ -208,7 +208,7 @@ public class DriverMode extends CustomLinearOp {
         // It is unlikely to cause issues, but for safety, clamp each value.
         horizontal = clamp(horizontal, -1.0, 1.0);
         vertical = clamp(vertical, -1.0, 1.0);
-        pivot = clamp(vertical, -1.0, 1.0);
+        pivot = clamp(pivot, -1.0, 1.0);
 
         /*
          * Telemetry: report the raw and processed inputs as well as the
@@ -337,7 +337,7 @@ public class DriverMode extends CustomLinearOp {
 
         } else {
             if (WHEELS != null) {
-                WHEELS.drive(result.vertical, result.horizontal, result.pivot);
+                WHEELS.drive(result.horizontal, result.vertical, result.pivot);
 
             } else if (MECANUM_DRIVE != null) {
                 /*
