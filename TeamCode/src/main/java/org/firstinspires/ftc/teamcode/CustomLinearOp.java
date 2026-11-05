@@ -396,7 +396,7 @@ public class CustomLinearOp extends LinearOpMode {
         // prevent the OpenCvCameraException related to a non‑empty
         // container. VisionPortal manages its own view.
         WEBCAM = new Webcam(
-            hardwareMap.get(WebcamName.class, "Webcam"),
+            hardwareMap.get(WebcamName.class, "Webcam 1"),
             resolution,
             poseAdjust
         );
@@ -412,13 +412,13 @@ public class CustomLinearOp extends LinearOpMode {
     public void runOpMode() {
         autoSleepEnabled = true;
 
-//        AUTO_CONFIG = AutoConfigurator.parseConfigFile();
-//        telemetry.addData(
-//            "Starting position",
-//            AUTO_CONFIG.getAllianceColor()
-//            + ", "
-//            + AUTO_CONFIG.getAllianceSide().name()
-//        );
+        AUTO_CONFIG = AutoConfigurator.parseConfigFile();
+        telemetry.addData(
+            "Starting position",
+            AUTO_CONFIG.getAllianceColor()
+            + ", "
+            + AUTO_CONFIG.getAllianceSide().name()
+        );
 
         initWheels();
         initArm();
@@ -426,17 +426,17 @@ public class CustomLinearOp extends LinearOpMode {
 
         /*
          * Get camera ID to stream.
-         * TODO: Currently not working.
+         * TODO: Currently not working.1
          */
-//        int cameraMonitorViewId = hardwareMap.appContext.getResources()
-//                                                        .getIdentifier(
-//                                                            "cameraMonitorViewId",
-//                                                            "id",
-//                                                            hardwareMap.appContext.getPackageName()
-//                                                        );
-//        initWebcam(cameraMonitorViewId);
-//
-//        telemetry.addData("cameraMonitorViewId", cameraMonitorViewId);
+        int cameraMonitorViewId = hardwareMap.appContext.getResources()
+                                                        .getIdentifier(
+                                                            "cameraMonitorViewId",
+                                                            "id",
+                                                            hardwareMap.appContext.getPackageName()
+                                                        );
+        initWebcam(cameraMonitorViewId);
+
+        telemetry.addData("cameraMonitorViewId", cameraMonitorViewId);
         telemetry.update();
 
         waitForStart();
