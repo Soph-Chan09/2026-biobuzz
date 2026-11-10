@@ -75,6 +75,8 @@ public class CustomLinearOp extends LinearOpMode {
      */
     protected Set<Integer> BLUE_APRILTAG_IDS = Set.of(-1);
 
+    protected DcMotor launcherMotor;
+
     /**
      * Store the data required to run {@link Auto}.
      */
@@ -423,6 +425,8 @@ public class CustomLinearOp extends LinearOpMode {
         initWheels();
         initArm();
         initClaw();
+
+        launcherMotor = hardwareMap.get(DcMotor.class, "launcherMotor");
 
         /*
          * Get camera ID to stream.
