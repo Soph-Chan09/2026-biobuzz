@@ -294,53 +294,53 @@ public class Webcam {
         AprilTagDetection best = null;
         double bestScore = Double.NEGATIVE_INFINITY;
 
-        //
-        for (AprilTagDetection detection : detections) {
-            if (detection == null
-                || detection.ftcPose == null
-                || detection.center == null) {
-                continue;
-            }
-
-            boolean idMatch = false;
-            for (int id : aprilTagIds) {
-                if (detection.id == id) {
-                    idMatch = true;
-                    break;
-                }
-            }
-            if (!idMatch) {
-                continue;
-            }
-
-            // Prefer detections closest to camera center, then closer range.
-            double pixelError = Math.abs(detection.center.x - halfWidth);
-            double range = detection.ftcPose.range * 0.0254; // inches -> meters
-
-            // Higher score is better: small pixel error dominates.
-            double score = -pixelError - (25.0 * range);
-
-            if (score > bestScore) {
-                bestScore = score;
-                best = detection;
-            }
-        }
-
-        if (best != null) {
-            return best;
-        }
-
-        // Fallback: choose the smallest pixel error among all detections
-        for (AprilTagDetection detection : detections) {
-            if (detection == null || detection.center == null) {
-                continue;
-            }
-            double score = -Math.abs(detection.center.x - halfWidth);
-            if (score > bestScore) {
-                bestScore = score;
-                best = detection;
-            }
-        }
+//        //
+//        for (AprilTagDetection detection : detections) {
+//            if (detection == null
+//                || detection.ftcPose == null
+//                || detection.center == null) {
+//                continue;
+//            }
+//
+//            boolean idMatch = false;
+//            for (int id : aprilTagIds) {
+//                if (detection.id == id) {
+//                    idMatch = true;
+//                    break;
+//                }
+//            }
+//            if (!idMatch) {
+//                continue;
+//            }
+//
+//            // Prefer detections closest to camera center, then closer range.
+//            double pixelError = Math.abs(detection.center.x - halfWidth);
+//            double range = detection.ftcPose.range * 0.0254; // inches -> meters
+//
+//            // Higher score is better: small pixel error dominates.
+//            double score = -pixelError - (25.0 * range);
+//
+//            if (score > bestScore) {
+//                bestScore = score;
+//                best = detection;
+//            }
+//        }
+//
+//        if (best != null) {
+//            return best;
+//        }
+//
+//        // Fallback: choose the smallest pixel error among all detections
+//        for (AprilTagDetection detection : detections) {
+//            if (detection == null || detection.center == null) {
+//                continue;
+//            }
+//            double score = -Math.abs(detection.center.x - halfWidth);
+//            if (score > bestScore) {
+//                bestScore = score;
+//                best = detection;
+//            }
+//        }
         return best;
     }
 

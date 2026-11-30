@@ -36,7 +36,7 @@ public class CustomLinearOp extends LinearOpMode {
      * TODO: By default, the class is set to {@link Wheels}. Replace as
      *  necessary.
      */
-    protected Wheels WHEELS;
+    protected MecanumWheels WHEELS;
 
     /**
      * Use for RoadRunner.
@@ -121,15 +121,19 @@ public class CustomLinearOp extends LinearOpMode {
         // Loop through each DeviceMapping (e.g., Servos and DcMotors).
         for (HardwareMap.DeviceMapping<? extends HardwareDevice> deviceMapping : hardwareMap.allDeviceMappings) {
             // Check if each device in the mapping is null.
-            for (Map.Entry<String, ? extends HardwareDevice> hardwareDevice :
-                deviceMapping.entrySet()) {
+            for (
+                Map.Entry<String, ? extends HardwareDevice> hardwareDevice :
+                deviceMapping.entrySet()
+            ) {
                 if (hardwareDevice.getValue() == null) {
                     missingHardwareDevices.add(hardwareDevice.getKey());
                 }
+
             }
         }
 
         return missingHardwareDevices;
+
     }
 
     /**
@@ -210,40 +214,26 @@ public class CustomLinearOp extends LinearOpMode {
          * inch are approximate; tune them for your specific robot.
          */
         try {
-            /*
-             * Acquire each of the four drive motors. To be tolerant of
-             * different naming conventions in the Robot Controller config,
-             * we attempt to fetch several candidate names for each motor.
-             * Update the candidate lists if your team uses different
-             * names (for example, "frontLeft", "lf", "leftFront", etc.).
-             */
-            DcMotor frontLeftMotor = pickMotor(
-                "frontLeftWheel",
-                "frontLeftMotor",
-                "frontLeft",
-                "lf",
-                "leftFront"
+            // Stick to a single well established naming convention to avoid looping through the hardware map
+
+            DcMotor frontLeftMotor = hardwareMap.get(
+                DcMotor.class,
+                "frontLeftMotor"
             );
-            DcMotor frontRightMotor = pickMotor(
-                "frontRightWheel",
-                "frontRightMotor",
-                "frontRight",
-                "rf",
-                "rightFront"
+
+            DcMotor frontRightMotor = hardwareMap.get(
+                DcMotor.class,
+                "frontRightMotor"
             );
-            DcMotor backLeftMotor = pickMotor(
-                "backLeftWheel",
-                "backLeftMotor",
-                "backLeft",
-                "lb",
-                "leftBack"
+
+            DcMotor backLeftMotor = hardwareMap.get(
+                DcMotor.class,
+                "backLeftMotor"
             );
-            DcMotor backRightMotor = pickMotor(
-                "backRightWheel",
-                "backRightMotor",
-                "backRight",
-                "rb",
-                "rightBack"
+
+            DcMotor backRightMotor = hardwareMap.get(
+                DcMotor.class,
+                "backRightMotor"
             );
 
             // Approximate measurements from the CAD model (in inches).
@@ -251,12 +241,14 @@ public class CustomLinearOp extends LinearOpMode {
             double wheelCircumference = 4.0 * Math.PI;
             double gearRatio = 1.0;
             // TODO: Change the motor type as necessary.
-            double ticksPerInch = frontLeftMotor.getMotorType().getTicksPerRev()
-                                  * gearRatio / wheelCircumference;
+            double ticksPerInch = (
+                frontLeftMotor.getMotorType().getTicksPerRev()
+                * gearRatio
+                / wheelCircumference
+            );
 
 
-            // TODO: Replace with the necessary constructor.
-            WHEELS = new MecanumWheels.Builder()
+            MecanumWheels.Builder builder = new MecanumWheels.Builder()
                 // TODO: Approximate distances between wheels. Adjust as
                 //  necessary if your robot's chassis dimensions differ.
                 .setLateralWheelDistance(8.5)
@@ -267,8 +259,19 @@ public class CustomLinearOp extends LinearOpMode {
                 .setFrontLeftMotor(frontLeftMotor)
                 .setFrontRightMotor(frontRightMotor)
                 .setBackLeftMotor(backLeftMotor)
-                .setBackRightMotor(backRightMotor)
-                .build();
+                .setBackRightMotor(backRightMotor);
+
+            // Currently reports false
+            telemetry.addLine("Is valid: " + builder.isValid());
+
+            telemetry.addLine("Front left null?: " + (builder.getFrontLeftMotor() == null));
+            telemetry.addLine("Front right null?: " + (builder.getFrontRightMotor() == null));
+            telemetry.addLine("Back left null?: " + (builder.getBackLeftMotor() == null));
+            telemetry.addLine("Back right null?: " + (builder.getBackRightMotor() == null));
+            telemetry.update();
+
+            // TODO: Replace with the necessary constructor.
+            WHEELS = builder.build();
 
         } catch (Exception e) {
             /*
@@ -277,8 +280,10 @@ public class CustomLinearOp extends LinearOpMode {
              * avoids a null pointer exception later on. Leave WHEELS as null
              *  to signal an initialization failure.
              */
-            telemetry.addLine("ERROR: Failed to initialize wheels: \n"
-                              + e.getMessage());
+            telemetry.addLine(
+                "ERROR: Failed to initialize wheels: \n" + e.getMessage()
+            );
+
         }
 
         /*
@@ -287,10 +292,10 @@ public class CustomLinearOp extends LinearOpMode {
          * TODO: If your autonomous program uses a different starting pose,
          *  modify the pose here accordingly.
          */
-        MECANUM_DRIVE = new MecanumDrive(
-            hardwareMap,
-            new Pose2d(0.0, 0.0, 0.0)
-        );
+//        MECANUM_DRIVE = new MecanumDrive(
+//            hardwareMap,
+//            new Pose2d(0.0, 0.0, 0.0)
+//        );
     }
 
     /**
@@ -311,7 +316,7 @@ public class CustomLinearOp extends LinearOpMode {
          *  You might want to look at the class and code from previous years
          *  for reference.
          */
-        ARM = new Arm.Builder().build();
+//        ARM = new Arm.Builder().build();
     }
 
     /**
@@ -332,7 +337,7 @@ public class CustomLinearOp extends LinearOpMode {
          *  You might want to look at the class and code from previous years
          *  for reference.
          */
-        CLAW = new Claw.Builder().build();
+//        CLAW = new Claw.Builder().build();
     }
 
     /**
@@ -355,6 +360,7 @@ public class CustomLinearOp extends LinearOpMode {
             ? Webcam.Color.RED :
             Webcam.Color.BLUE;
         WEBCAM.setTargetColor(color);
+
     }
 
     /**
@@ -390,7 +396,7 @@ public class CustomLinearOp extends LinearOpMode {
         // prevent the OpenCvCameraException related to a non‑empty
         // container. VisionPortal manages its own view.
         WEBCAM = new Webcam(
-            hardwareMap.get(WebcamName.class, "Webcam"),
+            hardwareMap.get(WebcamName.class, "Webcam 1"),
             resolution,
             poseAdjust
         );
@@ -420,7 +426,7 @@ public class CustomLinearOp extends LinearOpMode {
 
         /*
          * Get camera ID to stream.
-         * TODO: Currently not working.
+         * TODO: Currently not working.1
          */
         int cameraMonitorViewId = hardwareMap.appContext.getResources()
                                                         .getIdentifier(
@@ -434,5 +440,6 @@ public class CustomLinearOp extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
+
     }
 }

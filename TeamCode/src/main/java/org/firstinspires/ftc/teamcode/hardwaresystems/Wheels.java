@@ -64,6 +64,8 @@ public abstract class Wheels {
             maxMotorPower = 1.0;
         }
 
+        public abstract double getLateralWheelDistance();
+
         /**
          * Set the {@link #lateralWheelDistance}
          *
@@ -78,6 +80,8 @@ public abstract class Wheels {
          */
         public abstract Builder setLateralWheelDistance(double lateralWheelDistance);
 
+        public abstract double getLongitudinalWheelDistance();
+
         /**
          * Set the {@link #longitudinalWheelDistance} property.
          *
@@ -91,6 +95,11 @@ public abstract class Wheels {
          * See {@link MecanumWheels.Builder} for an example.
          */
         public abstract Builder setLongitudinalWheelDistance(double longitudinalWheelDistance);
+
+        public double getTicksPerInch() {
+            return ticksPerInch;
+
+        }
 
         /**
          * Set the number of motor ticks per inches of distance
@@ -110,6 +119,11 @@ public abstract class Wheels {
             return this;
         }
 
+        public double getMaxMotorPower() {
+            return maxMotorPower;
+
+        }
+
         /**
          * Set the maximum amount of power that can be sent to the wheel
          * motors.
@@ -126,11 +140,13 @@ public abstract class Wheels {
 
         @Override
         public boolean isValid() {
-            return lateralWheelDistance > 0.0
-                   && longitudinalWheelDistance > 0.0
-                   && ticksPerInch > 0.0
-                   && maxMotorPower > 0.0
-                   && maxMotorPower < 1.0;
+            return (
+                lateralWheelDistance > 0.0
+                && longitudinalWheelDistance > 0.0
+                && ticksPerInch > 0.0
+                && maxMotorPower > 0.0
+                && maxMotorPower <= 1.0
+            );
         }
 
         /**
