@@ -171,15 +171,14 @@ public class DriverMode extends CustomLinearOp {
      * values.
      */
     private ControlInput processInput() {
-        // Strafing (horizontal) comes from the triggers: right trigger (ZR)
-        // minus left trigger (ZL). Subtract horizontalOffset measured during
-        // init. Positive values strafe right, negative values strafe left.
+        // Strafing (horizontal) comes from the triggers: left trigger (ZL)
+        // minus right trigger (ZR). Subtract horizontalOffset measured during
+        // init. Positive values strafe left, negative values strafe right.
         double rawHorizontal = gamepad1.left_trigger - gamepad1.right_trigger;
-        
         double correctedHorizontal = (
-            (gamepad1.left_trigger - gamepad1.right_trigger)
-            - horizontalOffset
-        );
+                                         gamepad1.left_trigger
+                                         - gamepad1.right_trigger
+                                     ) - horizontalOffset;
 
         double rawVertical = gamepad1.right_stick_y;
         double correctedVertical = gamepad1.right_stick_y - verticalOffset;
