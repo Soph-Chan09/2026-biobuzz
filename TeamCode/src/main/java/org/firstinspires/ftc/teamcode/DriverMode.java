@@ -276,7 +276,7 @@ public class DriverMode extends CustomLinearOp {
 
         while (opModeIsActive()) {
             try {
-                telemetry.addLine("Sanity check for Opmode activity");
+//                telemetry.addLine("Sanity check for Opmode activity");
                 telemetry.update();
                 startRuntimeLoop();
 
@@ -319,6 +319,8 @@ public class DriverMode extends CustomLinearOp {
         telemetry.addLine(WHEELS.toString());
 
         telemetry.update();
+
+        launcherMotor.setPower(gamepad2.right_trigger);
 
         if (result.vertical == 0.0
             && result.horizontal == 0.0
